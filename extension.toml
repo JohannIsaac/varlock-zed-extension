@@ -8,7 +8,7 @@ repository = "https://github.com/JohannIsaac/varlock-zed-extension"
 
 [grammars.env]
 repository = "https://github.com/JohannIsaac/varlock-zed-extension"
-commit = "9cddd80aa77cbb430c477cfb7d7e624534b82d7e"
+commit = "9e7c042063e41c1b1574f4a5a8936864bd05a1b0"
 path = "tree-sitter-varlock-schema"
 
 [language_servers.varlock-schema-language-server]
