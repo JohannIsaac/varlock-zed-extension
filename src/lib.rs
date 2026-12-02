@@ -4,9 +4,9 @@ use zed_extension_api::{
 };
 
 /// GitHub repo that hosts the bundled language-server release asset.
-const GITHUB_REPO: &str = "petercr/varlock-zed-extension";
+const GITHUB_REPO: &str = "JohannIsaac/varlock-zed-extension";
 /// Release tag that contains the bundled language-server asset for this extension version.
-const RELEASE_TAG: &str = "v0.1.4";
+const RELEASE_TAG: &str = "v0.1.5";
 /// Name of the release asset (a single, dependency-free CJS bundle).
 const ASSET_NAME: &str = "env-spec-language-server.js";
 /// Local development build, used when this folder is installed as a dev extension.

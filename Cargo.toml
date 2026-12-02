@@ -1,6 +1,6 @@
 [package]
 name = "varlock_env_spec_zed"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2021"
 publish = false
 

@@ -10,7 +10,7 @@ import {
   Position,
   Range,
   TextDocumentSyncKind,
-} from 'vscode-languageserver';
+} from 'vscode-languageserver/node';
 
 import {
   filterAvailableDecorators,
