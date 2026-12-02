@@ -3,12 +3,15 @@ use zed_extension_api::{
     self as zed, DownloadedFileType, LanguageServerId, LanguageServerInstallationStatus, Result,
 };
 
-/// GitHub repo that hosts the bundled language-server release asset.
+/// GitHub repo and branch that hold the committed language-server bundle.
 const GITHUB_REPO: &str = "JohannIsaac/varlock-zed-extension";
-/// Release tag that contains the bundled language-server asset for this extension version.
-const RELEASE_TAG: &str = "v0.1.5";
-/// Name of the release asset (a single, dependency-free CJS bundle).
-const ASSET_NAME: &str = "env-spec-language-server.js";
+const GITHUB_BRANCH: &str = "main";
+/// Path of the committed bundle (a single, dependency-free CJS file) in the repo.
+/// Rebuild it with `npm run dist` in `server/` and commit it.
+const BUNDLE_PATH: &str = "server/dist/env-spec-language-server.js";
+/// Cache key for the downloaded bundle. Bump the extension version whenever the
+/// bundle changes so existing installs download the new one.
+const SERVER_VERSION: &str = env!("CARGO_PKG_VERSION");
 /// Local development build, used when this folder is installed as a dev extension.
 const LOCAL_SERVER_PATH: &str = "server/out/server.js";
 
@@ -28,25 +31,9 @@ impl EnvSpecExtension {
             }
         }
 
-        zed::set_language_server_installation_status(
-            language_server_id,
-            &LanguageServerInstallationStatus::CheckingForUpdate,
-        );
-
-        let release = zed::github_release_by_tag_name(GITHUB_REPO, RELEASE_TAG)?;
-
-        let asset = release
-            .assets
-            .iter()
-            .find(|asset| asset.name == ASSET_NAME)
-            .ok_or_else(|| {
-                format!(
-                    "release '{}' for {GITHUB_REPO} has no asset named '{ASSET_NAME}'",
-                    release.version
-                )
-            })?;
-
-        let version_dir = format!("env-spec-language-server-{}", release.version);
+        let download_url =
+            format!("https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/{BUNDLE_PATH}");
+        let version_dir = format!("env-spec-language-server-v{SERVER_VERSION}");
         let server_path = format!("{version_dir}/server.js");
 
         if !fs::metadata(&server_path).map_or(false, |stat| stat.is_file()) {
@@ -58,16 +45,12 @@ impl EnvSpecExtension {
             fs::create_dir_all(&version_dir)
                 .map_err(|err| format!("failed to create directory '{version_dir}': {err}"))?;
 
-            zed::download_file(
-                &asset.download_url,
-                &server_path,
-                DownloadedFileType::Uncompressed,
-            )
-            .map_err(|err| format!("failed to download {ASSET_NAME}: {err}"))?;
+            zed::download_file(&download_url, &server_path, DownloadedFileType::Uncompressed)
+                .map_err(|err| format!("failed to download {download_url}: {err}"))?;
 
             if !fs::metadata(&server_path).map_or(false, |stat| stat.is_file()) {
                 return Err(format!(
-                    "downloaded asset '{ASSET_NAME}' but '{server_path}' is missing"
+                    "downloaded {download_url} but '{server_path}' is missing"
                 ));
             }
 
