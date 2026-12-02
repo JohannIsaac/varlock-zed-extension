@@ -6,14 +6,14 @@
 //   bun run scripts/release.mjs            # tag = v<extension.toml version>
 //   bun run scripts/release.mjs 0.1.1      # explicit version (bumps all version pins)
 //
-// Requires: gh CLI authenticated, repo `petercr/varlock-zed-extension` to exist.
+// Requires: gh CLI authenticated, repo `JohannIsaac/varlock-zed-extension` to exist.
 
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdtempSync, copyFileSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const REPO = 'petercr/varlock-zed-extension';
+const REPO = 'JohannIsaac/varlock-zed-extension';
 const ASSET_NAME = 'env-spec-language-server.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');

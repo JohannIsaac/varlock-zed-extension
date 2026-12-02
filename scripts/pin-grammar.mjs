@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const REPO = 'https://github.com/petercr/varlock-zed-extension';
+const REPO = 'https://github.com/JohannIsaac/varlock-zed-extension';
 const GRAMMAR_PATH = 'tree-sitter-varlock-schema';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');

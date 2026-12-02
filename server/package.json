@@ -1,13 +1,13 @@
 {
   "name": "varlock-env-spec-language-server",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "type": "commonjs",
   "description": "Varlock @env-spec language server for .env.schema files (bundled, shipped via GitHub release)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/petercr/varlock-zed-extension"
+    "url": "https://github.com/JohannIsaac/varlock-zed-extension"
   },
   "main": "out/server.js",
   "scripts": {

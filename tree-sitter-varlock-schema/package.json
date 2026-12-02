@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/petercr/varlock-zed-extension",
+    "url": "https://github.com/JohannIsaac/varlock-zed-extension",
     "directory": "tree-sitter-varlock-schema"
   },
   "keywords": [

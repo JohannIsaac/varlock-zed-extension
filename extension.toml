@@ -1,14 +1,14 @@
 id = "varlock-schema"
 name = "Varlock Schema"
-version = "0.1.4"
+version = "0.1.5"
 schema_version = 1
 authors = ["dmno-dev", "petercr"]
 description = "Varlock @env-spec language support for .env.schema files"
-repository = "https://github.com/petercr/varlock-zed-extension"
+repository = "https://github.com/JohannIsaac/varlock-zed-extension"
 
 [grammars.env]
-repository = "https://github.com/petercr/varlock-zed-extension"
-commit = "7659c2f0014abf8cfe8992b9c5e4ed25b98433d3"
+repository = "https://github.com/JohannIsaac/varlock-zed-extension"
+commit = "9cddd80aa77cbb430c477cfb7d7e624534b82d7e"
 path = "tree-sitter-varlock-schema"
 
 [language_servers.varlock-schema-language-server]
