@@ -54,6 +54,7 @@ module.exports = grammar({
         $.bool,
         $.integer,
         $.decorator_identifier,
+        $.decorator_unquoted,
       ),
 
     resolver_call: ($) =>
@@ -121,5 +122,11 @@ module.exports = grammar({
       token(seq("/", repeat(choice(/[^/\\\n]+/, /\\./)), "/", /[dgimsuvy]*/)),
 
     raw_value: ($) => token(prec(-1, /[^#=\n]+/)),
+
+    // Unquoted decorator values that aren't plain identifiers, e.g. paths
+    // (`src/env.d.ts`), dotted names or URLs. Kept last with default
+    // precedence: the longest match wins, and on equal-length ties the
+    // earlier-defined identifier/integer/regex tokens win.
+    decorator_unquoted: ($) => /[^\s,()#"'$=@]+/,
   },
 });
