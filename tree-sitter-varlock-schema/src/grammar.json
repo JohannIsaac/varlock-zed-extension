@@ -434,8 +434,16 @@
           "name": "bool"
         },
         {
-          "type": "SYMBOL",
-          "name": "integer"
+          "type": "ALIAS",
+          "content": {
+            "type": "IMMEDIATE_TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "[ \\t]*\\d+"
+            }
+          },
+          "named": true,
+          "value": "integer"
         },
         {
           "type": "SYMBOL",
@@ -663,14 +671,10 @@
       }
     },
     "raw_value": {
-      "type": "TOKEN",
+      "type": "IMMEDIATE_TOKEN",
       "content": {
-        "type": "PREC",
-        "value": -1,
-        "content": {
-          "type": "PATTERN",
-          "value": "[^#=\\n]+"
-        }
+        "type": "PATTERN",
+        "value": "[ \\t]*[^\\s#\"']([^\\r\\n#]*[^\\s#])?"
       }
     },
     "decorator_unquoted": {
