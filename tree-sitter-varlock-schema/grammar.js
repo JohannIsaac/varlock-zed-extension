@@ -89,7 +89,9 @@ module.exports = grammar({
         $.string_literal,
         $.url,
         $.bool,
-        $.integer,
+        // Immediate like raw_value so an all-digit value (`5432`) ties with it
+        // and wins by rule order, instead of losing to the immediate raw_value.
+        alias(token.immediate(/[ \t]*\d+/), $.integer),
         $.raw_value,
       ),
 
@@ -121,7 +123,13 @@ module.exports = grammar({
     regex_literal: ($) =>
       token(seq("/", repeat(choice(/[^/\\\n]+/, /\\./)), "/", /[dgimsuvy]*/)),
 
-    raw_value: ($) => token(prec(-1, /[^#=\n]+/)),
+    // Unquoted item value: everything after `=` up to a `#` comment or end of
+    // line, without trailing whitespace. `=` is allowed (e.g. `?sslmode=require`).
+    // Immediate, so an empty `KEY=` can't swallow the next line once the newline
+    // is skipped as whitespace. Default precedence, so the longest match wins:
+    // `111111a1-2222` stays one value instead of `integer` + error, while exact
+    // ties (`5432`, `true`, a bare URL) still go to the earlier-defined tokens.
+    raw_value: ($) => token.immediate(/[ \t]*[^\s#"']([^\r\n#]*[^\s#])?/),
 
     // Unquoted decorator values that aren't plain identifiers, e.g. paths
     // (`src/env.d.ts`), dotted names or URLs. Kept last with default
