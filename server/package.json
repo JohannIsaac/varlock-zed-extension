@@ -14,6 +14,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "bundle": "esbuild src/server.ts --bundle --platform=node --target=node18 --format=cjs --outfile=out/server.js --legal-comments=none",
     "build": "bun run typecheck && bun run bundle",
+    "dist": "esbuild src/server.ts --bundle --platform=node --target=node18 --format=cjs --outfile=dist/env-spec-language-server.js --legal-comments=none",
     "test": "bun test"
   },
   "dependencies": {
