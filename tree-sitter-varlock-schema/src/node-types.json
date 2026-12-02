@@ -147,6 +147,10 @@
           "named": true
         },
         {
+          "type": "decorator_unquoted",
+          "named": true
+        },
+        {
           "type": "integer",
           "named": true
         },
@@ -409,6 +413,10 @@
     "type": "comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "decorator_unquoted",
+    "named": true
   },
   {
     "type": "escape_sequence",

@@ -240,6 +240,10 @@
         {
           "type": "SYMBOL",
           "name": "decorator_identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "decorator_unquoted"
         }
       ]
     },
@@ -668,6 +672,10 @@
           "value": "[^#=\\n]+"
         }
       }
+    },
+    "decorator_unquoted": {
+      "type": "PATTERN",
+      "value": "[^\\s,()#\"'$=@]+"
     }
   },
   "extras": [

@@ -12,3 +12,8 @@ server/out
 # Local tooling
 .claude/
 .DS_Store
+
+# tree-sitter CLI test-build artifacts (MSVC)
+tree-sitter-varlock-schema/parser.exp
+tree-sitter-varlock-schema/parser.lib
+tree-sitter-varlock-schema/parser.obj

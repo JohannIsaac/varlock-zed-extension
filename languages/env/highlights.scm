@@ -1,59 +1,64 @@
+; Capture names mirror the TextMate scopes in the official VS Code extension
+; (dmno-dev/varlock packages/vscode-plugin/syntaxes/env-spec.tmLanguage.json)
+; so themes colour .env.schema files the same way in Zed and VS Code.
+
+; --- Comments -------------------------------------------------------------
 (comment) @comment
 (schema_comment_marker) @comment
 
+; --- Decorators (`# @name`, `# @name=value`, `# @name(args)`) -------------
+; VS Code: variable.annotation
 (decorator
     "@" @attribute
     name: (decorator_name) @attribute)
 
-(decorator
-    name: (decorator_name) @_decorator
-    value: (decorator_value
-        (decorator_identifier) @type)
-    (#eq? @_decorator "type"))
-
-(decorator
-    name: (decorator_name) @_decorator
-    value: (decorator_value
-        (resolver_call
-            name: (resolver_name) @type))
-    (#eq? @_decorator "type"))
-
-(decorator
-    name: (decorator_name) @_decorator
-    value: (decorator_value
-        (resolver_call
-            name: (resolver_name) @function))
-    (#not-eq? @_decorator "type"))
-
+; key=value option names inside decorator/resolver calls.
+; VS Code: entity.other.attribute-name
 (decorator_option
     name: (decorator_option_name) @property)
 
-(decorator
-    name: (decorator_name) @_decorator
-    value: (decorator_value
-        (decorator_identifier) @constant)
-    (#not-eq? @_decorator "type"))
-(decorator_value
-    (interpolated_variable) @variable.special)
-(regex_literal) @string.regex
+; Resolver calls in decorator values, e.g. `@type=enum(a, b)`, `exec(...)`.
+; VS Code: variable.function
+(resolver_call
+    name: (resolver_name) @function)
 
-(raw_value) @constant
+; Unquoted decorator values (`boolean`, `port`, `ts`, `src/env.d.ts`, `$REF`).
+; VS Code treats all of these as string.unquoted.
+(decorator_identifier) @string
+(decorator_unquoted) @string
+(decorator_value
+    (interpolated_variable) @string)
+
+; --- Env items (`KEY=value`) ----------------------------------------------
+; VS Code: entity.name.tag
 (variable
-    name: (identifier) @variable)
-(bool) @boolean
-(integer) @number
+    name: (identifier) @tag)
+
+; Unquoted item values and URLs. VS Code: string.unquoted
+(raw_value) @string
+(url) @string
 
 [
     (string_interpolated)
     (string_literal)
 ] @string
 
-(url) @link_uri
+; `${REF}` / `$REF` / `$(cmd)` inside double-quoted values.
+; VS Code: variable.function
+(string_interpolated
+    (interpolated_variable) @function)
 
-[
-    "="
-    ","
-] @operator
+(escape_sequence) @string.escape
+(regex_literal) @string.regex
+
+; --- Literals --------------------------------------------------------------
+; VS Code: constant.language.boolean / constant.numeric
+(bool) @boolean
+(integer) @number
+
+; --- Punctuation -----------------------------------------------------------
+"=" @operator
+"," @punctuation.delimiter
 
 [
     "("
