@@ -1,0 +1,77 @@
+==================
+Bare hash comments do not break following assignments
+==================
+
+#
+SECRET=bwp('Shared', field='token')
+#   
+PORT=5432
+#
+#
+ENABLED=true
+#
+
+---
+
+(source_file
+  (schema_comment (schema_comment_marker))
+  (variable
+    (identifier)
+    (value
+      (resolver_call
+        (resolver_name)
+        (decorator_arguments
+          (decorator_argument (decorator_value (string_literal)))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value (string_literal))))))))
+  (schema_comment (schema_comment_marker))
+  (variable (identifier) (value (integer)))
+  (schema_comment (schema_comment_marker))
+  (schema_comment (schema_comment_marker))
+  (variable (identifier) (value (bool)))
+  (schema_comment (schema_comment_marker)))
+
+==================
+Bare hash comments preserve decorators and ordinary comments
+==================
+
+# # ---
+# Personal
+#
+# SECRET=bwp('Personal', field='token')
+# ---
+# Production
+# ---
+#
+# @type=string
+SECRET=bwp('Production', field='token')
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (schema_comment (schema_comment_marker))
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (schema_comment (schema_comment_marker))
+  (schema_comment
+    (schema_comment_marker)
+    (decorator
+      (decorator_name)
+      (decorator_value (decorator_identifier))))
+  (variable
+    (identifier)
+    (value
+      (resolver_call
+        (resolver_name)
+        (decorator_arguments
+          (decorator_argument (decorator_value (string_literal)))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value (string_literal)))))))))

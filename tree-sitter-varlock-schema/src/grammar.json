@@ -55,7 +55,7 @@
           "name": "schema_comment_marker"
         },
         {
-          "type": "REPEAT1",
+          "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
             "name": "decorator"

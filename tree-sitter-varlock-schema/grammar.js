@@ -17,7 +17,10 @@ module.exports = grammar({
     schema_comment: ($) =>
       seq(
         $.schema_comment_marker,
-        repeat1($.decorator),
+        // A bare `#` can lex as this marker rather than the comment extra.
+        // Accept it on its own so parsing does not search subsequent lines
+        // for a missing decorator and lose their assignment highlighting.
+        repeat($.decorator),
       ),
 
     schema_comment_marker: ($) => "#",
