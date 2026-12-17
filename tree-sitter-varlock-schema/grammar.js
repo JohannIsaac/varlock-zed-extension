@@ -85,6 +85,8 @@ module.exports = grammar({
 
     value: ($) =>
       choice(
+        alias($._item_resolver_call, $.resolver_call),
+        alias($._item_identifier, $.raw_value),
         $.string_interpolated,
         $.string_literal,
         $.url,
@@ -94,6 +96,17 @@ module.exports = grammar({
         alias(token.immediate(/[ \t]*\d+/), $.integer),
         $.raw_value,
       ),
+
+    // Share the initial token with bare identifier values so the following `(`
+    // decides whether this is a call. Immediate keeps an empty assignment from
+    // consuming the next line; horizontal whitespace after `=` is still valid.
+    _item_resolver_call: ($) =>
+      seq(
+        field("name", alias($._item_identifier, $.resolver_name)),
+        "(", optional($.decorator_arguments), ")",
+      ),
+
+    _item_identifier: ($) => token.immediate(/[ \t]*[A-Za-z][0-9a-zA-Z_-]*/),
 
     bool: ($) => choice("true", "false"),
 
@@ -129,7 +142,10 @@ module.exports = grammar({
     // is skipped as whitespace. Default precedence, so the longest match wins:
     // `111111a1-2222` stays one value instead of `integer` + error, while exact
     // ties (`5432`, `true`, a bare URL) still go to the earlier-defined tokens.
-    raw_value: ($) => token.immediate(/[ \t]*[^\s#"']([^\r\n#]*[^\s#])?/),
+    // A leading identifier followed by `(` belongs to a resolver call instead.
+    // Other punctuation (URLs, paths, UUIDs, or parentheses later in prose)
+    // continues to belong to the full unquoted value.
+    raw_value: ($) => token.immediate(/[ \t]*([A-Za-z][0-9a-zA-Z_-]*(([ \t]+[^(\s#]|[^0-9a-zA-Z_(\s#])([^\r\n#]*[^\s#])?)?|[^A-Za-z\s#"']([^\r\n#]*[^\s#])?)/),
 
     // Unquoted decorator values that aren't plain identifiers, e.g. paths
     // (`src/env.d.ts`), dotted names or URLs. Kept last with default

@@ -1,0 +1,280 @@
+==================
+Resolver calls in assignment values
+==================
+
+JWT_PRIVATE_KEY=bwp('Hospitelligence / App / Shared', field='JWT_PRIVATE_KEY')
+JWT_PUBLIC_KEY=bwp('Hospitelligence / App / Shared', field='JWT_PUBLIC_KEY')
+JWT_EXPIRATION_TIME=3600
+FILE_ACCESS_SECRET= bwp('Hospitelligence / App / Shared', field='FILE_ACCESS_SECRET') # trailing comment
+EMPTY_CALL=exec()
+NESTED=fallback(env('TOKEN'), default=bwp("Shared", field="token"))
+OPTIONS=resolve(enabled=true, retries=3, key=$TOKEN, path=src/env.d.ts)
+
+---
+
+(source_file
+  (variable
+    (identifier)
+    (value
+      (resolver_call
+        (resolver_name)
+        (decorator_arguments
+          (decorator_argument
+            (decorator_value
+              (string_literal)))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (string_literal))))))))
+  (variable
+    (identifier)
+    (value
+      (resolver_call
+        (resolver_name)
+        (decorator_arguments
+          (decorator_argument
+            (decorator_value
+              (string_literal)))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (string_literal))))))))
+  (variable
+    (identifier)
+    (value
+      (integer)))
+  (variable
+    (identifier)
+    (value
+      (resolver_call
+        (resolver_name)
+        (decorator_arguments
+          (decorator_argument
+            (decorator_value
+              (string_literal)))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (string_literal))))))))
+  (comment)
+  (variable
+    (identifier)
+    (value
+      (resolver_call
+        (resolver_name))))
+  (variable
+    (identifier)
+    (value
+      (resolver_call
+        (resolver_name)
+        (decorator_arguments
+          (decorator_argument
+            (decorator_value
+              (resolver_call
+                (resolver_name)
+                (decorator_arguments
+                  (decorator_argument
+                    (decorator_value
+                      (string_literal)))))))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (resolver_call
+                  (resolver_name)
+                  (decorator_arguments
+                    (decorator_argument
+                      (decorator_value
+                        (string_interpolated)))
+                    (decorator_argument
+                      (decorator_option
+                        (decorator_option_name)
+                        (decorator_value
+                          (string_interpolated)))))))))))))
+  (variable
+    (identifier)
+    (value
+      (resolver_call
+        (resolver_name)
+        (decorator_arguments
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (bool))))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (integer))))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (interpolated_variable
+                  (identifier)))))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (decorator_unquoted)))))))))
+
+==================
+Plain values and empty assignments remain intact
+==================
+
+EMPTY=
+NEXT=hello
+EMPTY_SPACES=   
+AFTER=world
+SPACED= hello world (plain text)
+UUID=111111a1-2222-3333-4444
+LETTER_UUID=abcdef01-2222-3333-4444
+URL=https://example.com/path(foo)?sslmode=require
+PATH=src/env.d.ts
+NUMBER=5432
+NUMERIC_TEXT=123abc
+ENABLED=true
+BOOLEAN_TEXT=true enough
+QUOTED='bwp("Shared", field="token")'
+DOUBLE_QUOTED="bwp('Shared')"
+COMMENT=hello # comment
+FINAL=
+
+---
+
+(source_file
+  (variable
+    (identifier))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier)
+    (value
+      (integer)))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier)
+    (value
+      (bool)))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (variable
+    (identifier)
+    (value
+      (string_literal)))
+  (variable
+    (identifier)
+    (value
+      (string_interpolated)))
+  (variable
+    (identifier)
+    (value
+      (raw_value)))
+  (comment)
+  (variable
+    (identifier)))
+
+==================
+Decorator resolver calls
+==================
+
+# @type=enum(dev, prod)
+# @generateTypes(lang=ts, path=src/env.d.ts)
+# @default=fallback(env('TOKEN'), default='value')
+TOKEN=hello
+
+---
+
+(source_file
+  (schema_comment
+    (schema_comment_marker)
+    (decorator
+      (decorator_name)
+      (decorator_value
+        (resolver_call
+          (resolver_name)
+          (decorator_arguments
+            (decorator_argument
+              (decorator_value
+                (decorator_identifier)))
+            (decorator_argument
+              (decorator_value
+                (decorator_identifier))))))))
+  (schema_comment
+    (schema_comment_marker)
+    (decorator
+      (decorator_name)
+      (decorator_call
+        (decorator_arguments
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (decorator_identifier))))
+          (decorator_argument
+            (decorator_option
+              (decorator_option_name)
+              (decorator_value
+                (decorator_unquoted))))))))
+  (schema_comment
+    (schema_comment_marker)
+    (decorator
+      (decorator_name)
+      (decorator_value
+        (resolver_call
+          (resolver_name)
+          (decorator_arguments
+            (decorator_argument
+              (decorator_value
+                (resolver_call
+                  (resolver_name)
+                  (decorator_arguments
+                    (decorator_argument
+                      (decorator_value
+                        (string_literal)))))))
+            (decorator_argument
+              (decorator_option
+                (decorator_option_name)
+                (decorator_value
+                  (string_literal)))))))))
+  (variable
+    (identifier)
+    (value
+      (raw_value))))

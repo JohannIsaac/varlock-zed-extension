@@ -418,6 +418,24 @@
       "type": "CHOICE",
       "members": [
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_item_resolver_call"
+          },
+          "named": true,
+          "value": "resolver_call"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_item_identifier"
+          },
+          "named": true,
+          "value": "raw_value"
+        },
+        {
           "type": "SYMBOL",
           "name": "string_interpolated"
         },
@@ -450,6 +468,51 @@
           "name": "raw_value"
         }
       ]
+    },
+    "_item_resolver_call": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_item_identifier"
+            },
+            "named": true,
+            "value": "resolver_name"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "decorator_arguments"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "_item_identifier": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[ \\t]*[A-Za-z][0-9a-zA-Z_-]*"
+      }
     },
     "bool": {
       "type": "CHOICE",
@@ -674,7 +737,7 @@
       "type": "IMMEDIATE_TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "[ \\t]*[^\\s#\"']([^\\r\\n#]*[^\\s#])?"
+        "value": "[ \\t]*([A-Za-z][0-9a-zA-Z_-]*(([ \\t]+[^(\\s#]|[^0-9a-zA-Z_(\\s#])([^\\r\\n#]*[^\\s#])?)?|[^A-Za-z\\s#\"']([^\\r\\n#]*[^\\s#])?)"
       }
     },
     "decorator_unquoted": {

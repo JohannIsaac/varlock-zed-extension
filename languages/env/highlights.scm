@@ -17,7 +17,8 @@
 (decorator_option
     name: (decorator_option_name) @property)
 
-; Resolver calls in decorator values, e.g. `@type=enum(a, b)`, `exec(...)`.
+; Resolver calls in decorator and env values, e.g. `@type=enum(a, b)`,
+; `SECRET=bwp('Shared', field='password')`.
 ; VS Code: variable.function
 (resolver_call
     name: (resolver_name) @function)
